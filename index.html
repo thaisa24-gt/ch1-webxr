@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- Global site tag (gtag.js) - Google Analytics -->
+		<script
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-KC28TS4RKY"
+		></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+
+			gtag("config", "G-KC28TS4RKY");
+		</script>
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Chapter 1: Hydrogen Atom</title>
+
+		<link href="./style.css" rel="stylesheet" />
+		<link
+			href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<script src="https://cdn.jsdelivr.net/npm/p5@1.0.0/lib/p5.js"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/ScrollMagic.min.js"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.7/plugins/debug.addIndicators.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.15.1/d3.min.js"></script>
+		<script type="importmap">
+			{
+			  "imports": {
+				"three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js",
+				"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/"
+			  }
+			}
+			</script>
+			
+			<script type="module">
+			  import * as THREE from "three";
+			  import { VRButton } from "three/addons/webxr/VRButton.js";
+			  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+			
+			  window.THREE = THREE;
+			  window.VRButton = VRButton;
+			  window.OrbitControls = OrbitControls;
+			</script>
+
+		<script defer src="./orbitals-xr.js"></script>
+		<script defer src="./scroll.js"></script>
+		<script defer src="./sketch.js"></script>
+		<script defer src="./hydrogen.js"></script>
+		<script defer src="./prob.js"></script>
+		<script defer src="./graph.js"></script>
+	</head>
+
+	<body id="body_parent" onload="StartScroll()">
+		<!-- <a href="../index.html"><img id="back-icon" src="../images/arrow-left.svg" /></a> -->
+		<div class="container">
+			<div class="row title-row">
+				<button class="backButton" type="button" onclick="">
+					<a href="../index.html">← All chapters</a>
+				</button>
+				<h1 class="col-lg-12">HYDROGEN ATOM</h1>
+				<div class="col-lg-1"></div>
+				<p class="col-lg-10">
+					Before we begin our journey looking at how semiconductor devices work,
+					we need to understand the inner workings of atoms. The Hydrogen Atom,
+					due to its simple structure, provides a good starting point to
+					understand the fundamentals, before we move onto semiconductors such
+					as Silicon.
+				</p>
+				<div class="col-lg-1"></div>
+			</div>
+			<div class="row sub-atomic-particle-row" id="scene_1">
+				<div class="col-lg-4">
+					<h1>The Subatomic Particles</h1>
+					<p>A hydrogen atom has one electron, one proton, and no neutrons .</p>
+
+					<p>What is the net charge of the hydrogen atom?</p>
+
+					<p>What is the total weight of the hydrogen atom?</p>
+				</div>
+			</div>
+			<div class="row classical-model-row" id="scene_2">
+				<div class="col-lg-4">
+					<h1>The Classical Model</h1>
+					<p>The Classical Model is a planetary model.</p>
+
+					<p>Why is the proton stationary and only the electron orbits?</p>
+
+					<p>
+						This simple model based on classical physics cannot explain many of
+						the atom’s properties.
+					</p>
+				</div>
+			</div>
+			<div class="row real-life-row" id="scene_3">
+				<div class="col-lg-4">
+					<h1>The Quantum Model</h1>
+					<p>
+						At such a small scale, we can never predict the exact location of a
+						particle. At any point in time, in principle we can obtain the
+						electron position only if we perform a “measurement.” If we repeat
+						the measurements many times, we can obtain the probability of
+						finding the electron at various positions.
+					</p>
+
+					<p>
+						Perform many measurements and see if you find a pattern. Where is it
+						most likely to find the electron?
+					</p>
+				</div>
+			</div>
+			<div class="row experiment-row" id="scene_4">
+				<div class="col-lg-4">
+					<h1>Exploring the Distribution</h1>
+					<p>
+						If you do thousands of experiments and keep a trace of each
+						measurement you would see something like this. Now, where do you
+						think it is most likely to find the electron?
+					</p>
+				</div>
+			</div>
+			<div class="row graph-row" id="scene_5">
+				<div class="col-lg-4">
+					<h1>Probability vs. Distance</h1>
+					<p>
+						You might have guessed the likelihood of finding the electron
+						increases the closer you get to the nucleus. To test this
+						impression, let’s count the number of times electron is found
+						between these two imaginary spheres.
+					</p>
+
+					<p>
+						Where do you count the most? The closer to the nucleus, the farther,
+						or somewhere in the middle?
+					</p>
+					<svg id="d3-viz"></svg>
+				</div>
+			</div>
+			<div class="row graph-row" id="scene_6">
+				<div class="col-lg-4">
+					<h1>Zooming Out</h1>
+					<p>
+						As we zoom out and increase the number of experiments, we can see
+						that a few times the electron may be located far from the nucleus.
+						However, the probability drops rapidly.
+					</p>
+				</div>
+				<div class="col-lg-8">
+					<div id="three-container-zoomout" class="three-section-container"></div>
+				</div>
+			</div>
+			<div class="row graph-row" id="scene_7">
+				<div class="col-lg-4">
+					<h1>The 2s Orbital</h1>
+					<p>
+						What you saw was the electron in its lowest energy level which is
+						the most stable condition. If we excite the electron by, for
+						example, shining light on it, the electron can go to the next energy
+						level which is the 2s Orbital.
+					</p>
+					<p>
+						Where is most likely to find the electron when it is the 2s orbital.
+					</p>
+				</div>
+				<div class="col-lg-8">
+					<div id="three-container-2s" class="three-section-container"></div>
+				</div>
+			</div>
+			<div class="row graph-row" id="scene_8">
+				<div class="col-lg-4">
+					<h1>The 2p<sub>x</sub> Orbital</h1>
+					<p>
+						There are three other orbitals with the same energy as 2S:
+						2p<sub>x</sub>, 2p<sub>y</sub> and 2p<sub>z</sub>. Here is the
+						pattern you see for 2p<sub>x</sub> orbital. Where do you think it is
+						unlikely to find the electron?
+					</p>
+					<svg id="d3-viz-final-2p"></svg>
+					<p>
+						At what distance from the nucleus is it most likely to find the
+						electron?
+					</p>
+				</div>
+			</div>
+			<div class="row graph-row" id="scene_9">
+				<div class="col-lg-4">
+					<h1>2p<sub>y</sub> and 2p<sub>z</sub></h1>
+					<p>
+						These orbitals are identical to the 2p<sub>x</sub> orbitals except
+						for their orientation. Here is the pattern you see for 2p<sub
+							>y</sub
+						>
+						orbital. Where do you think it is unlikely to find the electron?
+					</p>
+				</div>
+				<div class="col-lg-8">
+					<div id="three-container-2pyz" class="three-section-container"></div>
+				</div>
+			</div>
+			<div class="row next-row" id="scene_10">
+				<div class="col-lg-4">
+					<h1>Representing Orbitals</h1>
+					<p>
+						To present various orbitals, one can show the traces of electrons
+						obtained through many experiments. However, for simplicity, spheres
+						and dumbles are commonly used for S and P orbitals, respectively.
+					</p>
+				</div>
+			</div>
+			<div id="visualization"></div>
+			<div id="threeVisualization" style="display: none; width: 100%; height: 100vh;"></div>
+		</div>
+	</body>
+</html>

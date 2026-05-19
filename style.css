@@ -1,0 +1,216 @@
+@font-face {
+	font-family: "Agency FB";
+	src: local("./Agency_FB.ttf");
+}
+@font-face {
+	font-family: "Agency FB";
+	src: url("../Agency_FB.ttf");
+}
+
+:root {
+	--brand: #fff7ae;
+	--bgGrey: #575757;
+}
+
+#body_parent {
+	background-color: #121212;
+	padding-bottom: 50px;
+}
+
+.title-row {
+	margin-top: 300px;
+}
+
+.title-row h1 {
+	font-family: Agency FB;
+	font-style: normal;
+	font-weight: bold;
+	letter-spacing: 2px;
+	font-size: 48px;
+	line-height: 96px;
+	/* identical to box height */
+
+	text-align: center;
+
+	color: #fff7ae;
+}
+
+.title-row p {
+	margin-top: 30px;
+	font-family: Bai Jamjuree;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 20px;
+	line-height: 30px;
+
+	color: #ffffff;
+
+	text-align: center;
+}
+
+.sub-atomic-particle-row,
+.classical-model-row,
+.real-life-row,
+.experiment-row,
+.conclusion-row,
+.graph-row,
+.next-row {
+	margin-top: 200px;
+	opacity: 0;
+	transform: translateY(50px);
+	transition: all 0.3s ease-out;
+}
+
+.next-row {
+	margin-bottom: 300px;
+}
+
+.sub-atomic-particle-row h1,
+.classical-model-row h1,
+.real-life-row h1,
+.experiment-row h1,
+.conclusion-row h1,
+.graph-row h1,
+.next-row h1 {
+	font-family: Agency FB;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 36px;
+	line-height: 72px;
+
+	color: #fff7ae;
+}
+
+.sub-atomic-particle-row p,
+.classical-model-row p,
+.real-life-row p,
+.experiment-row p,
+.conclusion-row p,
+.graph-row p,
+.next-row p {
+	margin-top: 30px;
+	font-family: Bai Jamjuree;
+	font-style: normal;
+	font-weight: normal;
+	font-size: 18px;
+	line-height: 27px;
+
+	color: #ffffff;
+}
+
+.fade-in {
+	opacity: 1 !important;
+	transform: translateY(0px) !important;
+}
+
+#visualization {
+	position: fixed;
+	top: 0px;
+	right: 0px;
+	z-index: -100;
+}
+
+.axis line {
+	stroke: #fff;
+}
+
+.axis path {
+	fill: none;
+	stroke: #fff;
+}
+
+.label {
+	fill: #fff;
+}
+
+#d3-viz {
+	/* background-color: white; */
+	min-height: 400px;
+	opacity: 0;
+	transform: translateY(50px);
+	transition: all 0.3s ease-out;
+}
+
+.noselect {
+	-webkit-touch-callout: none;
+	/* iOS Safari */
+	-webkit-user-select: none;
+	/* Safari */
+	-khtml-user-select: none;
+	/* Konqueror HTML */
+	-moz-user-select: none;
+	/* Old versions of Firefox */
+	-ms-user-select: none;
+	/* Internet Explorer/Edge */
+	user-select: none;
+	/* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
+}
+
+.cursor-grab {
+	cursor: -webkit-grab;
+	cursor: grab;
+}
+
+.cursor-point {
+	cursor: pointer;
+}
+
+#back-icon {
+	width: 36px;
+	height: 36px;
+	position: fixed;
+	top: 10px;
+	left: 10px;
+	cursor: pointer;
+}
+
+/* Back button */
+.backButton {
+	background-color: #191919;
+	border: 2px solid var(--brand);
+	border-radius: 8px;
+	color: var(--brand);
+	padding: 12px 16px;
+	text-align: center;
+	text-decoration: none;
+	display: inline-block;
+	font-size: 16px;
+}
+
+.backButton a {
+	color: var(--brand);
+	text-decoration: none;
+}
+
+.backButton a:hover {
+	color: var(--brand);
+	text-decoration: none;
+}
+
+/* Three.js 3D Visualization Container */
+#threeVisualization {
+	position: fixed;
+	top: 0;
+	right: 0;
+	width: 100%;
+	height: 100vh;
+	z-index: 100;
+	overflow: hidden;
+}
+
+/* Inline (beside card) WebXR scene containers */
+.three-section-container {
+	width: 100%;
+	height: 600px;
+	border-radius: 12px;
+	overflow: hidden;
+	background: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.three-section-container canvas {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+}
